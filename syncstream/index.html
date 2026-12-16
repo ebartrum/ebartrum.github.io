@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SyncStream: Implicit Two-View Video Streaming</title>
+<meta name="description" content="We introduce SyncStream, a fast few-step model that streams synchronised two-view video.">
+<!-- Holding page (2026-12-16) until the full project page (syncstream_page/project_page, the "classic" style) goes up.
+     Same title, authors, teaser and abstract; Paper / Code / Hugging Face are "coming soon" until they exist. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--ink:#222;--muted:#666;--src:#2B5A9B}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{font-family:'Noto Sans',system-ui,sans-serif;color:var(--ink);line-height:1.5}
+main{max-width:1180px;margin:0 auto;padding:64px 16px 64px;text-align:center}
+h1{font-weight:600;font-size:clamp(28px,4vw,46px);letter-spacing:-.01em;line-height:1.2;margin:0}
+.authors{margin:22px 0 0;font-size:19px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+.authors a{color:var(--src);text-decoration:none}.authors a:hover{text-decoration:underline}
+sup{font-size:11px;color:#444;margin-left:1px}
+.aff{margin:8px 0 0;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px}
+.aff .fn{flex-basis:100%}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:9px 20px;border-radius:999px;font-weight:500;font-size:16px;
+ text-decoration:none;background:#fff;color:var(--ink);border:1px solid #D5D5D5}
+.btn i{font-size:18px}.btn .ico{display:block}
+.btn.soon{color:#999;cursor:default}.btn.soon .ico,.btn.soon i{opacity:.45}
+.btn.soon small{font-size:13px;color:#999}
+video{display:block;width:100%;aspect-ratio:16/9;margin-top:48px;border-radius:10px;background:#fff}
+.abstract{max-width:900px;margin:36px auto 0;text-align:left;font-size:18px;color:#333}
+.note{margin-top:36px;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <h1>SyncStream: Implicit Two-View Video Streaming</h1>
+  <p class="authors">
+    <span><a href="https://github.com/ebartrum">Edward Bartrum</a><sup>1</sup></span>
+    <span><a href="https://wbjang.github.io/">Wonbong Jang</a><sup>2</sup></span>
+    <span><a href="https://jkokkin.github.io/">Iasonas Kokkinos</a><sup>3</sup></span>
+    <span><a href="https://pure.kaist.ac.kr/en/persons/jongchul-ye/">Jong Chul Ye</a><sup>4</sup></span>
+  </p>
+  <p class="aff">
+    <span><sup>1</sup>University College London</span><span><sup>2</sup>Independent Researcher</span>
+    <span><sup>3</sup>Imperial College London</span><span><sup>4</sup>KAIST</span>
+  </p>
+  <div class="btns">
+    <span class="btn soon"><img class="ico" src="logos/arxiv-logomark-small.svg" width="15" height="20" alt="">Paper <small>(coming soon)</small></span>
+    <span class="btn soon"><i class="fa-brands fa-github"></i>Code <small>(coming soon)</small></span>
+    <span class="btn soon"><img class="ico" src="logos/hf-logo.svg" width="22" height="22" alt="">Hugging Face <small>(coming soon)</small></span>
+  </div>
+  <video src="teaser.mp4" poster="teaser.jpg" autoplay muted loop playsinline
+         aria-label="SyncStream re-angles a string-quartet video to eight cameras around the source, one at a time, building a 3x3 grid of synchronised views"></video>
+  <p class="abstract">We introduce SyncStream, a fast few-step model that streams synchronised two-view video. SyncStream
+    generates video chunk by chunk, and within each chunk it denoises both views in parallel rather than one view after
+    the other. Together with fully implicit camera conditioning, with no 3D reconstruction in the loop, this enables
+    multi-view autoregressive video with unprecedented generation speed.</p>
+  <p class="note">The full project page, with results and comparisons, is coming soon.</p>
+</main>
+</body>
+</html>
