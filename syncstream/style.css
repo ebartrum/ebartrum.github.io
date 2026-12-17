@@ -1,0 +1,89 @@
+
+:root{--ink:#222;--muted:#666;--src:#2B5A9B;--tgt:#C2661D;--card:#F5F5F5;--line:rgba(0,0,0,.09)}
+*{box-sizing:border-box}
+html{background:#fff;scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans',system-ui,sans-serif;color:var(--ink);line-height:1.5;background:#fff}
+a{color:var(--src)}
+.mono,.cap,.ovl span,.stats span,p.key,pre{font-family:'Geist Mono',ui-monospace,monospace}
+.hero{text-align:center;padding:64px 16px 0;max-width:1180px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(30px,4vw,46px);letter-spacing:-.01em;line-height:1.2;margin:0}
+.authors{margin:22px 0 0;font-size:19px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+.authors a{color:var(--src);text-decoration:none}.authors a:hover{text-decoration:underline}
+.authors sup,.aff sup{font-size:11px;color:#444;margin-left:1px}
+.aff{margin:8px 0 0;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px}
+.aff .fn{flex-basis:100%}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:9px 20px;border-radius:999px;font-weight:500;font-size:16px;
+ text-decoration:none;background:#fff;color:var(--ink);border:1px solid #D5D5D5;transition:background .15s}
+.btn i{font-size:18px}.btn .ico{display:block}.btn:hover{background:#F5F5F5}
+.btn.soon{color:#999;cursor:default}.btn.soon:hover{background:inherit}.btn.soon .ico,.btn.soon i{opacity:.45}.btn.soon small{font-size:13px;color:#999}
+.stage,.cards,.stats,.block,.citation,footer{max-width:1180px;margin-left:auto;margin-right:auto}
+.stage{margin-top:48px;border-radius:10px;overflow:hidden}
+.stage .vwrap{margin:0}.stage .vwrap video{border-radius:10px;background:#fff;aspect-ratio:16/9}
+.cap{display:flex;justify-content:space-between;gap:16px;padding:12px 8px 2px;font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}.cards.one{grid-template-columns:1fr}
+.card{padding:22px;border-radius:10px;background:var(--card)}
+.card h3{font-size:22px;font-weight:600;margin:0 0 4px}.card p{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card .vwrap video{border-radius:8px;background:var(--card)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+.stats h3{grid-column:1/-1;font-size:22px;font-weight:600;margin:12px 0 -4px 6px}   /* (12-14, Ed) */
+.stats h3 i{color:var(--tgt);font-size:.85em;margin-left:4px}
+.stats div{padding:20px 22px;border-radius:10px;background:var(--card)}
+.stats b{display:block;font-size:32px;font-weight:700;letter-spacing:-.01em}
+.stats span{font-size:12.5px;color:var(--muted)}
+.citation h2{font-size:28px;font-weight:600;margin:0 0 12px}
+.block p.lead{font-size:18px;color:#333;margin:0 0 22px}   /* the abstract, under Main Idea */
+/* (2026-12-14, Ed) section rail fixed on the left (was a sticky pill bar on top). A 2 px track that fills with the
+   source-to-target gradient as the page scrolls (--p, set by the script); each entry is its section's title, the
+   current one in a rounded chip like the page's buttons. Titles show once the margin beside the 1180 px column holds
+   them (>= 1680 px); narrower, a short tick per section (the current one longer, orange) with the title on hover;
+   hidden below 1320 px, where there is no margin. (Ed, 12-14: no section numbers.) */
+nav.rail{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:20;display:none;padding-left:12px}
+nav.rail::before,nav.rail::after{content:"";position:absolute;left:0;top:6px;width:2px;border-radius:2px}
+nav.rail::before{bottom:6px;background:rgba(0,0,0,.08)}
+nav.rail::after{height:calc((100% - 12px) * var(--p, 0));background:linear-gradient(180deg,var(--src),var(--tgt))}
+nav.rail ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+nav.rail a{position:relative;display:flex;align-items:center;gap:9px;padding:6px 11px;border-radius:999px;
+ border:1px solid transparent;text-decoration:none;color:#888;font-size:13px;line-height:16px;font-weight:500;
+ transition:color .2s,background .2s,border-color .2s}
+nav.rail a>span{max-width:140px}nav.rail .nw{white-space:nowrap}
+nav.rail a:hover{color:var(--ink)}
+nav.rail a.on{color:var(--ink);background:#fff;border-color:#D5D5D5}
+@media (min-width:1320px){nav.rail{display:block}}
+@media (max-width:1679px){nav.rail{left:12px;padding-left:9px}nav.rail a{padding:8px 4px}
+ nav.rail a::before{content:"";flex:none;width:12px;height:3px;border-radius:2px;background:rgba(0,0,0,.2);
+ transition:width .2s,background .2s}nav.rail a:hover::before{background:var(--ink)}
+ nav.rail a.on{background:none;border-color:transparent}nav.rail a.on::before{width:20px;background:var(--tgt)}
+ nav.rail a>span{position:absolute;left:calc(100% + 8px);top:50%;max-width:none;white-space:nowrap;padding:4px 9px;
+ border-radius:8px;background:var(--ink);color:#fff;font-size:12px;opacity:0;pointer-events:none;
+ transform:translate(-4px,-50%);transition:opacity .2s,transform .2s}nav.rail a:hover>span{opacity:1;transform:translate(0,-50%)}}
+.block{margin-top:72px;padding:0 8px;scroll-margin-top:32px}
+.sechead{text-align:center;margin-bottom:22px}
+.sechead h2{font-size:clamp(26px,3vw,32px);font-weight:600;margin:0}
+.sechead p{margin:4px 0 0;color:var(--muted);font-size:16px}
+.block h3{font-size:20px;font-weight:600;margin:30px 0 8px}
+.vwrap{position:relative;line-height:0;margin-bottom:14px}
+.block .vwrap{border-radius:10px;overflow:hidden;background:#000}
+.vwrap video{width:100%;display:block;background:#0d0e11}
+.ovl{position:absolute;inset:0;display:grid;pointer-events:none}.ovl .cell{position:relative}
+.ovl span{position:absolute;left:8px;top:8px;background:rgba(15,16,20,.62);color:#fff;font-size:12px;line-height:1.3;
+ padding:3px 8px;border-radius:6px;backdrop-filter:blur(4px)}
+.prompt{font-style:italic;color:#444;margin:4px 0 10px}details.prompt summary{cursor:pointer}
+details.pointmaps{margin:8px 0 18px}details.pointmaps summary{cursor:pointer;font-weight:600}
+p.req{margin:14px 0 4px}p.key{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
+hr{border:none;border-top:1px solid var(--line);margin:28px 0}
+.camhead{display:flex;align-items:center;gap:18px;margin:26px 0 10px}.camhead h3{margin:0}
+.camhead .glyphbox{flex:none;min-width:100px;text-align:center}
+table.speed{border-collapse:collapse;margin:10px 0 6px;font-size:15px;background:#fff}
+table.speed th,table.speed td{padding:8px 16px;text-align:center;border-bottom:1px solid var(--line)}
+table.speed thead th{font-weight:600}table.speed tbody th{text-align:left;font-weight:400;color:var(--muted)}
+table.speed .ours{background:#EEF3FA;color:#1E3F6E;font-weight:700}
+.more{max-width:1180px;margin:72px auto 0;padding:0 8px;text-align:center}
+.hero.small{padding-top:56px}
+.citation{margin-top:88px;padding:0 8px}
+.citation .bib{position:relative}
+.citation pre{margin:0;padding:22px 24px;border-radius:10px;background:#F5F5F5;color:#222;font-size:13.5px;overflow-x:auto}
+.citation button{position:absolute;top:12px;right:12px;padding:6px 14px;border-radius:999px;border:1px solid #D5D5D5;
+ background:#fff;color:var(--ink);font:500 13px 'Noto Sans',sans-serif;cursor:pointer}
+footer{padding:48px 8px 64px;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:760px){.cards,.stats{grid-template-columns:1fr}}
