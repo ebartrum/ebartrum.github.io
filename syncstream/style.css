@@ -72,8 +72,11 @@ nav.rail a.on{color:var(--ink);background:#fff;border-color:#D5D5D5}
 details.pointmaps{margin:8px 0 18px}details.pointmaps summary{cursor:pointer;font-weight:600}
 p.req{margin:14px 0 4px}p.key{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
 hr{border:none;border-top:1px solid var(--line);margin:28px 0}
-.camhead{display:flex;align-items:center;gap:18px;margin:26px 0 10px}.camhead h3{margin:0}
-.camhead .glyphbox{flex:none;min-width:100px;text-align:center}
+.camhead{display:flex;align-items:stretch;gap:18px;margin:26px 0 10px}.camhead h3{margin:0}
+/* (Ed, 12-21) each glyph centred on the INK of heading + key (cap top to key bottom), not on their line boxes:
+   the padding trims the half-leading above the heading and the key's line box + margin below it */
+.camhead .glyphbox{flex:none;min-width:100px;display:flex;align-items:center;justify-content:center;
+ padding:7px 0 11px;line-height:0}
 table.speed{border-collapse:collapse;margin:10px 0 6px;font-size:15px;background:#fff}
 table.speed th,table.speed td{padding:8px 16px;text-align:center;border-bottom:1px solid var(--line)}
 table.speed thead th{font-weight:600}table.speed tbody th{text-align:left;font-weight:400;color:var(--muted)}
