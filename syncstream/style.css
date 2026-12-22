@@ -1,7 +1,7 @@
 
 :root{--ink:#222;--muted:#666;--src:#2B5A9B;--tgt:#C2661D;--card:#F5F5F5;--line:rgba(0,0,0,.09)}
 *{box-sizing:border-box}
-html{background:#fff;scroll-behavior:smooth}
+html{background:#fff;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;font-family:'Noto Sans',system-ui,sans-serif;color:var(--ink);line-height:1.5;background:#fff}
 a{color:var(--src)}
 .mono,.cap,.ovl span,.stats span,p.key,pre{font-family:'Geist Mono',ui-monospace,monospace}
@@ -65,9 +65,12 @@ nav.rail a.on{color:var(--ink);background:#fff;border-color:#D5D5D5}
 .vwrap{position:relative;line-height:0;margin-bottom:14px}
 .block .vwrap{border-radius:10px;overflow:hidden;background:#000}
 .vwrap video{width:100%;display:block;background:#0d0e11}
-.ovl{position:absolute;inset:0;display:grid;pointer-events:none}.ovl .cell{position:relative}
-.ovl span{position:absolute;left:8px;top:8px;background:rgba(15,16,20,.62);color:#fff;font-size:12px;line-height:1.3;
- padding:3px 8px;border-radius:6px;backdrop-filter:blur(4px)}
+/* (Ed, 12-22: labels the wrong size on mobile) the labels scale with the video grid (cqw = 1% of its width): 12 px
+   from a ~1150 px grid up, down to 8 px on a phone, where a fixed 12 px label covered most of a 125 px tile */
+.ovl{position:absolute;inset:0;display:grid;pointer-events:none;container-type:inline-size}.ovl .cell{position:relative}
+.ovl span{position:absolute;left:clamp(3px,.7cqw,8px);top:clamp(3px,.7cqw,8px);background:rgba(15,16,20,.62);color:#fff;
+ font-size:clamp(8px,1.05cqw,12px);line-height:1.3;padding:clamp(1px,.26cqw,3px) clamp(3px,.7cqw,8px);
+ border-radius:clamp(3px,.52cqw,6px);backdrop-filter:blur(4px)}
 .prompt{font-style:italic;color:#444;margin:4px 0 10px}details.prompt summary{cursor:pointer}
 details.pointmaps{margin:8px 0 18px}details.pointmaps summary{cursor:pointer;font-weight:600}
 p.req{margin:14px 0 4px}p.key{margin:0 0 6px;font-size:12.5px;color:var(--muted)}
@@ -89,4 +92,5 @@ table.speed .ours{background:#EEF3FA;color:#1E3F6E;font-weight:700}
 .citation button{position:absolute;top:12px;right:12px;padding:6px 14px;border-radius:999px;border:1px solid #D5D5D5;
  background:#fff;color:var(--ink);font:500 13px 'Noto Sans',sans-serif;cursor:pointer}
 footer{padding:48px 8px 64px;color:var(--muted);font-size:13px;text-align:center}
-@media (max-width:760px){.cards,.stats{grid-template-columns:1fr}}
+@media (max-width:760px){.cards,.stats{grid-template-columns:1fr}
+ table.speed{display:block;max-width:100%;overflow-x:auto;font-size:12px}table.speed th,table.speed td{padding:6px 4px}}
